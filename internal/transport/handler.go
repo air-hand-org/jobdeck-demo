@@ -26,8 +26,24 @@ func healthzHandler(w http.ResponseWriter, _ *http.Request) {
 }
 
 func homeHandler(w http.ResponseWriter, _ *http.Request) {
-	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write([]byte("Welcome Demo App\n"))
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_, _ = w.Write([]byte(`<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Jobdeck Demo App</title></head>
+<body>
+<h1>Jobdeck Demo App</h1>
+<p>Use these paths to try HTTP requests from Jobdeck.</p>
+<ul>
+  <li><a href="/healthz">/healthz</a> — health check (200 OK)</li>
+  <li><a href="/200">/200</a> — 200 OK</li>
+  <li><a href="/403">/403</a> — 403 Forbidden</li>
+  <li><a href="/404">/404</a> — 404 Not Found</li>
+  <li><a href="/504">/504</a> — 504 Gateway Timeout</li>
+  <li><a href="/sleep/60">/sleep/60</a> — waits 60 seconds before responding</li>
+</ul>
+</body>
+</html>
+`))
 }
 
 func okHandler(w http.ResponseWriter, _ *http.Request) {
