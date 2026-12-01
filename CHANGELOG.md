@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/air-hand-org/jobdeck-demo/compare/v1.4.4...v1.5.0) (2026-12-01)
+
+
+### Features
+
+* list supported demo HTTP routes ([#83](https://github.com/air-hand-org/jobdeck-demo/issues/83)) ([39c3602](https://github.com/air-hand-org/jobdeck-demo/commit/39c3602210b52f64c1b73bd748a3d6947e912ffa))
+
 ## [1.4.4](https://github.com/air-hand-org/jobdeck-demo/compare/v1.4.3...v1.4.4) (2026-11-19)
 
 
