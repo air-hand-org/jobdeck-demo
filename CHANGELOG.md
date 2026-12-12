@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/air-hand-org/jobdeck-demo/compare/v1.5.0...v1.5.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency go to v1.27.5 ([#87](https://github.com/air-hand-org/jobdeck-demo/issues/87)) ([3355542](https://github.com/air-hand-org/jobdeck-demo/commit/335554277ae139e15e29c6009507127538a49606))
+
 ## [1.5.0](https://github.com/air-hand-org/jobdeck-demo/compare/v1.4.4...v1.5.0) (2026-12-01)
 
 
