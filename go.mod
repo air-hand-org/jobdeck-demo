@@ -1,6 +1,6 @@
 module github.com/air-hand-org/jobdeck-demo
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/cockroachdb/errors v1.14.0
