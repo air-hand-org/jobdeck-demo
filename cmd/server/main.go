@@ -3,8 +3,8 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
-	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -29,17 +29,14 @@ func main() {
 	g, ctx := errgroup.WithContext(signalCtx)
 
 	mux := transport.NewHTTPHandler()
-	bindHost, err := configureFlagDemo(mux)
-	if err != nil {
+	if err := configureFlagDemo(mux); err != nil {
 		slog.Error("invalid flag demo configuration", "err", err)
 		os.Exit(1)
 	}
-	if bindHost != "" {
-		defer openfeature.Shutdown()
-	}
+	defer openfeature.Shutdown()
 
 	server := &http.Server{
-		Addr:    net.JoinHostPort(bindHost, port),
+		Addr:    fmt.Sprintf(":%s", port),
 		Handler: mux,
 	}
 

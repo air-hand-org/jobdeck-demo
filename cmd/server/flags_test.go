@@ -24,10 +24,9 @@ func TestFlagDemoHidesGreetingWhenFlagdUnavailable(t *testing.T) {
 	t.Setenv("FLAGD_HOST", host)
 	t.Setenv("FLAGD_PORT", port)
 	mux := transport.NewHTTPHandler()
-	bindHost, err := configureFlagDemo(mux)
 	t.Cleanup(openfeature.Shutdown)
-	if err != nil || bindHost != "127.0.0.1" {
-		t.Fatalf("bind host = %q, error = %v", bindHost, err)
+	if err := configureFlagDemo(mux); err != nil {
+		t.Fatal(err)
 	}
 	request := httptest.NewRequest(http.MethodGet, "/demo/hello", nil)
 	if _, pattern := mux.Handler(request); pattern != "/demo/hello" {
@@ -55,12 +54,15 @@ func TestFlagDemoOptIn(t *testing.T) {
 			t.Setenv("FLAGD_HOST", tc.host)
 			t.Setenv("FLAGD_PORT", tc.port)
 			mux := transport.NewHTTPHandler()
-			bindHost, err := configureFlagDemo(mux)
-			if (err != nil) != tc.wantErr || bindHost != "" {
-				t.Fatalf("bind host = %q, error = %v", bindHost, err)
+			if err := configureFlagDemo(mux); (err != nil) != tc.wantErr {
+				t.Fatalf("configuration error = %v, want error: %t", err, tc.wantErr)
+			}
+			request := httptest.NewRequest(http.MethodGet, "/demo/hello", nil)
+			if _, pattern := mux.Handler(request); pattern != "/" {
+				t.Fatalf("unconfigured route matched %q, want home fallback", pattern)
 			}
 			response := httptest.NewRecorder()
-			mux.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/demo/hello", nil))
+			mux.ServeHTTP(response, request)
 			if response.Code != http.StatusNotFound {
 				t.Fatalf("unconfigured route status = %d, want 404", response.Code)
 			}
