@@ -24,7 +24,7 @@ func RegisterDemoHello(mux *http.ServeMux, enabled func(context.Context) bool) {
 // NewHTTPHandler returns the demo HTTP handler multiplexer.
 func NewHTTPHandler() *http.ServeMux {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/", homeHandler)
+	mux.HandleFunc("/{$}", homeHandler)
 	mux.HandleFunc("/healthz", healthzHandler)
 
 	mux.HandleFunc("/200", okHandler)
@@ -40,12 +40,7 @@ func healthzHandler(w http.ResponseWriter, _ *http.Request) {
 	_, _ = w.Write([]byte("ok\n"))
 }
 
-func homeHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path == demoHelloPath {
-		w.Header().Set("Cache-Control", "no-store")
-		http.NotFound(w, r)
-		return
-	}
+func homeHandler(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_, _ = w.Write([]byte(`<!doctype html>
 <html lang="en">

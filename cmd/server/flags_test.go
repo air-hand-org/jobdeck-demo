@@ -58,8 +58,8 @@ func TestFlagDemoOptIn(t *testing.T) {
 				t.Fatalf("configuration error = %v, want error: %t", err, tc.wantErr)
 			}
 			request := httptest.NewRequest(http.MethodGet, "/demo/hello", nil)
-			if _, pattern := mux.Handler(request); pattern != "/" {
-				t.Fatalf("unconfigured route matched %q, want home fallback", pattern)
+			if _, pattern := mux.Handler(request); pattern != "" {
+				t.Fatalf("unconfigured route unexpectedly matched %q", pattern)
 			}
 			response := httptest.NewRecorder()
 			mux.ServeHTTP(response, request)

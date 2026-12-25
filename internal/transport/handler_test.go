@@ -34,6 +34,17 @@ func TestDemoHelloReflectsEveryEvaluation(t *testing.T) {
 	}
 }
 
+func TestUnregisteredPathsReturnNotFound(t *testing.T) {
+	mux := NewHTTPHandler()
+	for _, path := range []string{"/unknown", "/demo/hello", "/healthz/extra"} {
+		response := httptest.NewRecorder()
+		mux.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
+		if response.Code != http.StatusNotFound {
+			t.Errorf("%s: got %d, want 404", path, response.Code)
+		}
+	}
+}
+
 func TestHomeListsSupportedRoutes(t *testing.T) {
 	mux := NewHTTPHandler()
 	response := httptest.NewRecorder()
