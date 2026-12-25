@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/air-hand-org/jobdeck-demo/compare/v1.5.1...v1.6.0) (2026-12-25)
+
+
+### Features
+
+* add a local flagd-gated demo greeting ([#104](https://github.com/air-hand-org/jobdeck-demo/issues/104)) ([a6b3906](https://github.com/air-hand-org/jobdeck-demo/commit/a6b3906a8a2b5ffb9e939ccdeb7d9a87d0782a34))
+
 ## [1.5.1](https://github.com/air-hand-org/jobdeck-demo/compare/v1.5.0...v1.5.1) (2026-12-12)
 
 
