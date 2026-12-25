@@ -2,14 +2,29 @@
 package transport
 
 import (
+	"context"
 	"net/http"
 	"time"
 )
 
+const demoHelloPath = "/demo/hello"
+
+// RegisterDemoHello adds a greeting gated by the local flag evaluation.
+func RegisterDemoHello(mux *http.ServeMux, enabled func(context.Context) bool) {
+	mux.HandleFunc(demoHelloPath, func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		if r.Method != http.MethodGet || !enabled(r.Context()) {
+			http.NotFound(w, r)
+			return
+		}
+		_, _ = w.Write([]byte("Hello from Jobdeck Demo!\n"))
+	})
+}
+
 // NewHTTPHandler returns the demo HTTP handler multiplexer.
 func NewHTTPHandler() *http.ServeMux {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/", homeHandler)
+	mux.HandleFunc("/{$}", homeHandler)
 	mux.HandleFunc("/healthz", healthzHandler)
 
 	mux.HandleFunc("/200", okHandler)

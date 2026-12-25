@@ -4,7 +4,6 @@ package main
 import (
 	"context"
 	"fmt"
-	"github.com/air-hand-org/jobdeck-demo/internal/transport"
 	"log/slog"
 	"net/http"
 	"os"
@@ -12,7 +11,9 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/air-hand-org/jobdeck-demo/internal/transport"
 	"github.com/cockroachdb/errors"
+	"github.com/open-feature/go-sdk/openfeature"
 	"golang.org/x/sync/errgroup"
 )
 
@@ -27,9 +28,16 @@ func main() {
 
 	g, ctx := errgroup.WithContext(signalCtx)
 
+	mux := transport.NewHTTPHandler()
+	if err := configureFlagDemo(mux); err != nil {
+		slog.Error("invalid flag demo configuration", "err", err)
+		os.Exit(1)
+	}
+	defer openfeature.Shutdown()
+
 	server := &http.Server{
 		Addr:    fmt.Sprintf(":%s", port),
-		Handler: transport.NewHTTPHandler(),
+		Handler: mux,
 	}
 
 	g.Go(func() error {
