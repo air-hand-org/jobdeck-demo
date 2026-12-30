@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.7.0](https://github.com/air-hand-org/jobdeck-demo/compare/v1.6.0...v1.7.0) (2026-12-30)
+
+
+### Features
+
+* bound demo flag evaluation and warn on fallback ([#113](https://github.com/air-hand-org/jobdeck-demo/issues/113)) ([4207121](https://github.com/air-hand-org/jobdeck-demo/commit/420712117d85e259f3786ace6d89935397278ca9))
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/open-feature/go-sdk-contrib/providers/flagd to v0.8.2 ([#110](https://github.com/air-hand-org/jobdeck-demo/issues/110)) ([17932ad](https://github.com/air-hand-org/jobdeck-demo/commit/17932ad67bfc505bcbb348c58a85dfe5fb4b79be))
+
 ## [1.6.0](https://github.com/air-hand-org/jobdeck-demo/compare/v1.5.1...v1.6.0) (2026-12-25)
 
 
