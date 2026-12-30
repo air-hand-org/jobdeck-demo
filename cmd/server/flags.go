@@ -3,10 +3,12 @@ package main
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"os"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/air-hand-org/jobdeck-demo/internal/transport"
 	flagd "github.com/open-feature/go-sdk-contrib/providers/flagd/pkg"
@@ -38,7 +40,14 @@ func configureFlagDemo(mux *http.ServeMux) error {
 	}
 	client := openfeature.NewClient(domain)
 	transport.RegisterDemoHello(mux, func(ctx context.Context) bool {
-		return client.Boolean(ctx, "demo-hello-enabled", false, openfeature.EvaluationContext{})
+		ctx, cancel := context.WithTimeout(ctx, 250*time.Millisecond)
+		defer cancel()
+		enabled, err := client.BooleanValue(ctx, "demo-hello-enabled", false, openfeature.EvaluationContext{})
+		if err != nil {
+			slog.WarnContext(ctx, "demo flag evaluation failed", "fallback", false)
+			return false
+		}
+		return enabled
 	})
 	return nil
 }

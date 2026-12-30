@@ -103,6 +103,12 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Cloud Run pulls the sidecar from the existing demo repository.
+      - name: Mirror flagd to Artifact Registry if missing
+        uses: air-hand-org/jobdeck-actions/actions/copy-image@95437c34420b93dc293ac274f933d220029e35c0 # v1.7.5
+        with:
+          src: ghcr.io/open-feature/flagd:v0.19.0
+          dest: ${{ env.ARTIFACT_REGISTRY_HOST }}/${{ vars.GCP_PROJECT_ID }}/jobdeck-demo/flagd:v0.19.0
       # Always check GHCR, including when a previous attempt already pushed to AR.
       - name: Copy image to GHCR if missing
         uses: air-hand-org/jobdeck-actions/actions/copy-image@95437c34420b93dc293ac274f933d220029e35c0 # v1.7.5
