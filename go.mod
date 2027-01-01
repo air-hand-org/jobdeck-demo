@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/cockroachdb/errors v1.14.0
-	github.com/open-feature/go-sdk v1.20.1
+	github.com/open-feature/go-sdk v1.21.0
 	github.com/open-feature/go-sdk-contrib/providers/flagd v0.8.2
 	golang.org/x/sync v0.25.0
 )
