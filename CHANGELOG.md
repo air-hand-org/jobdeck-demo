@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/air-hand-org/jobdeck-demo/compare/v1.7.0...v1.7.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/open-feature/go-sdk to v1.21.0 ([#114](https://github.com/air-hand-org/jobdeck-demo/issues/114)) ([5047448](https://github.com/air-hand-org/jobdeck-demo/commit/5047448914586aae1d55cc7ee18bae09bde35d78))
+
 ## [1.7.0](https://github.com/air-hand-org/jobdeck-demo/compare/v1.6.0...v1.7.0) (2026-12-30)
 
 
